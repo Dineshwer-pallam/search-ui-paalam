@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JF CRM — Search</title>
+    <meta name="description"
+        content="Jordan Fishwick Real Estate CRM — Global and module-level search across Contacts, Properties, Transactions, and Activities.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- ═══ AMBIENT BACKGROUND ═══ -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ═══ TOP NAV ═══ -->
+    <nav id="topNav" class="top-nav">
+        <div class="nav-inner">
+            <div class="nav-left">
+                <div class="brand" id="brand">
+                    <div class="brand-mark">JF</div>
+                    <div class="brand-label">
+                        <span class="brand-name">Jordan Fishwick</span>
+                        <span class="brand-sub">CRM Platform</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon-btn" title="Notifications">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 01-3.46 0" />
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="nav-divider"></div>
+                <div class="nav-user" id="navUser">
+                    <div class="user-avatar">
+                        <span>SR</span>
+                        <span class="status-ring"></span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Sarah Reynolds</span>
+                        <span class="user-role">Branch Manager</span>
+                    </div>
+                    <svg class="user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO SEARCH SECTION ═══ -->
+    <header class="hero-search" id="heroSearch">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>Find anything</h1>
+                <p>Search across contacts, properties, transactions and activities</p>
+            </div>
+            <div class="global-search-container" id="globalSearchContainer">
+                <div class="global-search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="globalSearchInput" class="global-search-input"
+                        placeholder="Search by name, address, phone, postcode…" autocomplete="off" spellcheck="false">
+                    <div class="search-actions">
+                        <div class="search-spinner" id="globalSearchSpinner">
+                            <div class="spinner-ring"></div>
+                        </div>
+                        <button class="search-clear-btn" id="globalSearchClear" title="Clear">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </button>
+                        <div class="search-kbd"><kbd>⌘K</kbd></div>
+                    </div>
+                </div>
+                <!-- Entity filter toggles -->
+                <div class="entity-filter-pills" id="entityFilterPills">
+                    <button class="entity-pill active" data-entity="ALL" id="filterAll">All results</button>
+                    <button class="entity-pill" data-entity="CONTACT" id="filterContacts"><span class="pill-dot"
+                            style="background:#9b7fd4"></span>Contacts</button>
+                    <button class="entity-pill" data-entity="PROPERTY" id="filterProperties"><span class="pill-dot"
+                            style="background:#6ba5d4"></span>Properties</button>
+                    <button class="entity-pill" data-entity="TRANSACTION" id="filterTransactions"><span class="pill-dot"
+                            style="background:#5fb88e"></span>Transactions</button>
+                    <button class="entity-pill" data-entity="ACTIVITY" id="filterActivities"><span class="pill-dot"
+                            style="background:#d4a56b"></span>Activities</button>
+                </div>
+                <!-- Dropdown -->
+                <div class="global-search-dropdown" id="globalSearchDropdown"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <main class="main-content" id="mainContent">
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-card" data-module="contacts">
+                <div class="stat-icon" style="background:linear-gradient(135deg,#e8dff5,#d4c4ed)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#7c5cbf" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num">12</span>
+                    <span class="stat-label">Contacts</span>
+                </div>
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </div>
+            <div class="stat-card" data-module="properties">
+                <div class="stat-icon" style="background:linear-gradient(135deg,#dce8f5,#b8d4ed)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#4a82b5" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num">8</span>
+                    <span class="stat-label">Properties</span>
+                </div>
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </div>
+            <div class="stat-card" data-module="transactions">
+                <div class="stat-icon" style="background:linear-gradient(135deg,#d5f0e3,#afe0c8)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#3a8a62" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num">7</span>
+                    <span class="stat-label">Transactions</span>
+                </div>
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </div>
+            <div class="stat-card" data-module="activities">
+                <div class="stat-icon" style="background:linear-gradient(135deg,#f5e8d5,#edcfa8)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#b07d3a" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-num">8</span>
+                    <span class="stat-label">Activities</span>
+                </div>
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Module Tabs -->
+        <div class="module-tabs-bar" id="moduleTabsBar">
+            <div class="tabs-left">
+                <button class="module-tab active" data-module="contacts" id="tabContacts">
+                    <span class="tab-dot" style="background:#9b7fd4"></span> Contacts
+                </button>
+                <button class="module-tab" data-module="properties" id="tabProperties">
+                    <span class="tab-dot" style="background:#6ba5d4"></span> Properties
+                </button>
+                <button class="module-tab" data-module="transactions" id="tabTransactions">
+                    <span class="tab-dot" style="background:#5fb88e"></span> Transactions
+                </button>
+                <button class="module-tab" data-module="activities" id="tabActivities">
+                    <span class="tab-dot" style="background:#d4a56b"></span> Activities
+                </button>
+            </div>
+        </div>
+
+        <!-- ═══ CONTACTS ═══ -->
+        <section class="module-panel active" data-module="contacts" id="panelContacts">
+            <div class="module-layout">
+                <aside class="filter-sidebar" id="contactsFilterSidebar">
+                    <div class="filter-header">
+                        <div class="filter-title-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                                height="16">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                            </svg>
+                            <h3>Filters</h3>
+                        </div>
+                        <button class="filter-clear-btn" id="contactsClearFilters">Reset</button>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="contactFilterName">Name</label><input
+                            type="text" id="contactFilterName" class="filter-input" placeholder="Search by name…"></div>
+                    <div class="filter-group"><label class="filter-label" for="contactFilterPhone">Phone</label><input
+                            type="text" id="contactFilterPhone" class="filter-input" placeholder="e.g. 07700900123">
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="contactFilterEmail">Email</label><input
+                            type="text" id="contactFilterEmail" class="filter-input" placeholder="Search by email…">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label filter-checkbox-label"><input type="checkbox"
+                                id="contactFilterActiveTx" class="filter-checkbox"><span
+                                class="checkbox-custom"></span>Has active transaction</label>
+                    </div>
+                    <div class="filter-group"><label class="filter-label"
+                            for="contactFilterBranch">Branch</label><select id="contactFilterBranch"
+                            class="filter-select">
+                            <option value="">All branches</option>
+                            <option value="1">Manchester Central</option>
+                            <option value="2">Didsbury</option>
+                            <option value="3">Stockport</option>
+                            <option value="4">Macclesfield</option>
+                        </select></div>
+                    <div class="filter-group"><label class="filter-label" for="contactSortBy">Sort by</label><select
+                            id="contactSortBy" class="filter-select">
+                            <option value="RECENT">Most recent</option>
+                            <option value="NAME_ASC">Name A–Z</option>
+                            <option value="NAME_DESC">Name Z–A</option>
+                        </select></div>
+                </aside>
+                <div class="results-area" id="contactsResultsArea">
+                    <div class="results-header">
+                        <div class="results-count" id="contactsResultsCount"><span class="count-number">12</span>
+                            contacts found</div>
+                    </div>
+                    <div class="results-list" id="contactsResultsList"></div>
+                    <div class="pagination" id="contactsPagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ PROPERTIES ═══ -->
+        <section class="module-panel" data-module="properties" id="panelProperties">
+            <div class="module-layout">
+                <aside class="filter-sidebar" id="propertiesFilterSidebar">
+                    <div class="filter-header">
+                        <div class="filter-title-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="16" height="16">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                            </svg>
+                            <h3>Filters</h3>
+                        </div><button class="filter-clear-btn" id="propertiesClearFilters">Reset</button>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="propFilterAddress">Address /
+                            Keyword</label><input type="text" id="propFilterAddress" class="filter-input"
+                            placeholder="Street, city…"></div>
+                    <div class="filter-group"><label class="filter-label"
+                            for="propFilterPostcode">Postcode</label><input type="text" id="propFilterPostcode"
+                            class="filter-input" placeholder="e.g. SK10 3AB"></div>
+                    <div class="filter-group"><label class="filter-label">Listing type</label>
+                        <div class="toggle-group" id="propListingType"><button class="toggle-btn active"
+                                data-value="">Any</button><button class="toggle-btn" data-value="FOR_SALE">For
+                                Sale</button><button class="toggle-btn" data-value="TO_LET">To Let</button></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label">Listing status</label>
+                        <div class="chip-group" id="propListingStatus"><button class="chip active"
+                                data-value="PRE_LISTING">Pre-listing</button><button class="chip active"
+                                data-value="LIVE">Live</button><button class="chip active"
+                                data-value="UNDER_OFFER">Under offer</button><button class="chip"
+                                data-value="SOLD">Sold</button><button class="chip" data-value="LET_AGREED">Let
+                                agreed</button></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="propFilterType">Property
+                            type</label><select id="propFilterType" class="filter-select">
+                            <option value="">All types</option>
+                            <option value="House">House</option>
+                            <option value="Flat">Flat</option>
+                            <option value="Bungalow">Bungalow</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Land">Land</option>
+                            <option value="Other">Other</option>
+                        </select></div>
+                    <div class="filter-group"><label class="filter-label">Bedrooms</label>
+                        <div class="range-inputs"><input type="number" id="propBedroomsMin"
+                                class="filter-input filter-input-small" placeholder="Min" min="0"><span
+                                class="range-sep">to</span><input type="number" id="propBedroomsMax"
+                                class="filter-input filter-input-small" placeholder="Max" min="0"></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" id="propPriceLabel">Price (£)</label>
+                        <div class="range-inputs"><input type="number" id="propPriceMin"
+                                class="filter-input filter-input-small" placeholder="Min" min="0"><span
+                                class="range-sep">to</span><input type="number" id="propPriceMax"
+                                class="filter-input filter-input-small" placeholder="Max" min="0"></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="propFilterBranch">Branch</label><select
+                            id="propFilterBranch" class="filter-select">
+                            <option value="">All branches</option>
+                            <option value="1">Manchester Central</option>
+                            <option value="2">Didsbury</option>
+                            <option value="3">Stockport</option>
+                            <option value="4">Macclesfield</option>
+                        </select></div>
+                    <div class="filter-group"><label class="filter-label" for="propSortBy">Sort by</label><select
+                            id="propSortBy" class="filter-select">
+                            <option value="RECENT">Most recent</option>
+                            <option value="PRICE_ASC">Price low–high</option>
+                            <option value="PRICE_DESC">Price high–low</option>
+                            <option value="STATUS">Status</option>
+                        </select></div>
+                </aside>
+                <div class="results-area" id="propertiesResultsArea">
+                    <div class="results-header">
+                        <div class="results-count" id="propertiesResultsCount"><span class="count-number">8</span>
+                            properties found</div>
+                    </div>
+                    <div class="results-list" id="propertiesResultsList"></div>
+                    <div class="pagination" id="propertiesPagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ TRANSACTIONS ═══ -->
+        <section class="module-panel" data-module="transactions" id="panelTransactions">
+            <div class="module-layout">
+                <aside class="filter-sidebar" id="transactionsFilterSidebar">
+                    <div class="filter-header">
+                        <div class="filter-title-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="16" height="16">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                            </svg>
+                            <h3>Filters</h3>
+                        </div><button class="filter-clear-btn" id="transactionsClearFilters">Reset</button>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="txFilterContact">Contact name or
+                            phone</label><input type="text" id="txFilterContact" class="filter-input"
+                            placeholder="Search contact…"></div>
+                    <div class="filter-group"><label class="filter-label" for="txFilterProperty">Property
+                            address</label><input type="text" id="txFilterProperty" class="filter-input"
+                            placeholder="Search property…"></div>
+                    <div class="filter-group"><label class="filter-label">Transaction type</label>
+                        <div class="chip-group" id="txTypeChips"><button class="chip"
+                                data-value="BUY">Buy</button><button class="chip" data-value="SELL">Sell</button><button
+                                class="chip" data-value="LET">Let</button><button class="chip"
+                                data-value="RENT">Rent</button></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label">Status</label>
+                        <div class="chip-group" id="txStatusChips"><button class="chip active"
+                                data-value="MATCHING">Matching</button><button class="chip active"
+                                data-value="VIEWING">Viewing</button><button class="chip active"
+                                data-value="OFFER">Offer</button><button class="chip"
+                                data-value="COMPLETED">Completed</button><button class="chip active"
+                                data-value="ON_HOLD">On hold</button></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="txFilterAgent">Assigned
+                            agent</label><select id="txFilterAgent" class="filter-select">
+                            <option value="">All agents</option>
+                            <option value="1">James Wilson</option>
+                            <option value="2">Sarah Reynolds</option>
+                            <option value="3">Tom Bennett</option>
+                            <option value="4">Emily Chen</option>
+                        </select></div>
+                    <div class="filter-group"><label class="filter-label">Date range</label>
+                        <div class="date-presets" id="txDatePresets"><button class="date-preset-btn"
+                                data-range="today">Today</button><button class="date-preset-btn" data-range="week">This
+                                week</button><button class="date-preset-btn" data-range="month">This
+                                month</button><button class="date-preset-btn" data-range="custom">Custom</button></div>
+                        <div class="date-custom-range hidden" id="txCustomDateRange"><input type="date" id="txDateFrom"
+                                class="filter-input"><input type="date" id="txDateTo" class="filter-input"></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="txFilterBranch">Branch</label><select
+                            id="txFilterBranch" class="filter-select">
+                            <option value="">All branches</option>
+                            <option value="1">Manchester Central</option>
+                            <option value="2">Didsbury</option>
+                            <option value="3">Stockport</option>
+                            <option value="4">Macclesfield</option>
+                        </select></div>
+                    <div class="filter-group"><label class="filter-label" for="txSortBy">Sort by</label><select
+                            id="txSortBy" class="filter-select">
+                            <option value="RECENT">Most recent</option>
+                            <option value="STATUS">Status</option>
+                            <option value="CONTACT_NAME">Contact name</option>
+                        </select></div>
+                </aside>
+                <div class="results-area" id="transactionsResultsArea">
+                    <div class="results-header">
+                        <div class="results-count" id="transactionsResultsCount"><span class="count-number">7</span>
+                            transactions found</div>
+                    </div>
+                    <div class="results-list" id="transactionsResultsList"></div>
+                    <div class="pagination" id="transactionsPagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ ACTIVITIES ═══ -->
+        <section class="module-panel" data-module="activities" id="panelActivities">
+            <div class="module-layout">
+                <aside class="filter-sidebar" id="activitiesFilterSidebar">
+                    <div class="filter-header">
+                        <div class="filter-title-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" width="16" height="16">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                            </svg>
+                            <h3>Filters</h3>
+                        </div><button class="filter-clear-btn" id="activitiesClearFilters">Reset</button>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="actFilterKeyword">Keyword</label><input
+                            type="text" id="actFilterKeyword" class="filter-input" placeholder="Search notes, emails…">
+                    </div>
+                    <div class="filter-group"><label class="filter-label">Activity type</label>
+                        <div class="chip-group" id="actTypeChips"><button class="chip active"
+                                data-value="EMAIL">Email</button><button class="chip active"
+                                data-value="CALL">Call</button><button class="chip active"
+                                data-value="NOTE">Note</button><button class="chip active"
+                                data-value="SYSTEM">System</button></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="actFilterContact">Contact</label><input
+                            type="text" id="actFilterContact" class="filter-input" placeholder="Type contact name…">
+                    </div>
+                    <div class="filter-group"><label class="filter-label"
+                            for="actFilterTransaction">Transaction</label><input type="text" id="actFilterTransaction"
+                            class="filter-input" placeholder="Type reference…"></div>
+                    <div class="filter-group"><label class="filter-label">Date range</label>
+                        <div class="date-presets" id="actDatePresets"><button class="date-preset-btn"
+                                data-range="today">Today</button><button class="date-preset-btn" data-range="week">This
+                                week</button><button class="date-preset-btn" data-range="month">This
+                                month</button><button class="date-preset-btn" data-range="custom">Custom</button></div>
+                        <div class="date-custom-range hidden" id="actCustomDateRange"><input type="date"
+                                id="actDateFrom" class="filter-input"><input type="date" id="actDateTo"
+                                class="filter-input"></div>
+                    </div>
+                    <div class="filter-group"><label class="filter-label" for="actSortBy">Sort by</label><select
+                            id="actSortBy" class="filter-select">
+                            <option value="RECENT">Most recent</option>
+                            <option value="TYPE">Type</option>
+                        </select></div>
+                </aside>
+                <div class="results-area" id="activitiesResultsArea">
+                    <div class="results-header">
+                        <div class="results-count" id="activitiesResultsCount"><span class="count-number">8</span>
+                            activities found</div>
+                    </div>
+                    <div class="results-list" id="activitiesResultsList"></div>
+                    <div class="pagination" id="activitiesPagination"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
